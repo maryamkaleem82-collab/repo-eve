@@ -1,0 +1,16 @@
+:root{--bg:#f6f8fa;--card:#fff;--accent:#2b6cb0}
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);margin:0;padding:24px;color:#111}
+header{max-width:960px;margin:0 auto 18px}
+header h1{margin:0;font-size:1.6rem}
+.subtitle{color:#555;margin-top:6px}
+main{max-width:960px;margin:0 auto;background:var(--card);padding:18px;border-radius:8px;box-shadow:0 1px 4px rgba(16,24,40,.06)}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.controls input{flex:1;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px}
+.controls button{padding:8px 12px;border:none;background:var(--accent);color:#fff;border-radius:6px;cursor:pointer}
+.controls button#exportBtn{background:#38a169}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f3f4f6;text-align:left;padding:10px;border-bottom:1px solid #e6e6e6}
+tbody td{padding:10px;border-bottom:1px solid #f1f5f9}
+tr.alt{background:#fbfcfd}
+@media(max-width:600px){.controls{flex-direction:column;align-items:stretch}.controls button{width:100%}}

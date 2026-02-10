@@ -1,0 +1,12 @@
+[
+  {"id":"s001","roll":"2021001","name":"Aisha Khan","dept":"Computer Science"},
+  {"id":"s002","roll":"2021002","name":"Bilal Ahmed","dept":"Electrical"},
+  {"id":"s003","roll":"2021003","name":"Chen Li","dept":"Mechanical"},
+  {"id":"s004","roll":"2021004","name":"Diana Silva","dept":"Civil"},
+  {"id":"s005","roll":"2021005","name":"Emmanuel Okafor","dept":"Computer Science"},
+  {"id":"s006","roll":"2021006","name":"Fatima Noor","dept":"Biotechnology"},
+  {"id":"s007","roll":"2021007","name":"George Ivanov","dept":"Physics"},
+  {"id":"s008","roll":"2021008","name":"Hina Patel","dept":"Mathematics"},
+  {"id":"s009","roll":"2021009","name":"Ibrahim Musa","dept":"Chemistry"},
+  {"id":"s010","roll":"2021010","name":"Jasmine Lee","dept":"Computer Science"}
+]
