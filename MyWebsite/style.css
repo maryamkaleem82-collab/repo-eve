@@ -1,0 +1,56 @@
+/* Professional, modern styles */
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --primary:#0b67ff;
+  --accent:#0b67ff;
+  --text:#0b1b2d;
+  --muted:#6b7280;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg,#f7f9fc 0%,var(--bg) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+header{box-shadow:0 6px 20px rgba(15,23,42,0.06);background:transparent}
+.nav-bar{
+  max-width:1100px;
+  margin:0 auto;
+  padding:1rem 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{font-weight:700;color:var(--primary);text-decoration:none;font-size:1.15rem}
+.nav-links{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;padding:0.5rem 0.6rem;border-radius:8px;font-weight:600}
+.nav-links a:hover{color:var(--primary);background:rgba(11,103,255,0.06)}
+
+.container{max-width:1000px;margin:2.25rem auto;padding:0 1rem}
+.hero{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:0 8px 30px rgba(17,24,39,0.06)}
+.hero-img{display:block;width:100%;height:auto;border-radius:8px;object-fit:cover}
+h1{margin-top:0}
+p{color:var(--text);opacity:0.95}
+
+.card{background:var(--card);padding:1.25rem;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.04)}
+
+form{display:flex;flex-direction:column;gap:0.75rem;max-width:700px}
+label{font-weight:600;color:var(--muted);font-size:0.95rem}
+input, textarea{padding:0.9rem;border-radius:10px;border:1px solid #e6e9ef;background:#fbfdff;font-size:1rem}
+input:focus, textarea:focus{outline:2px solid rgba(11,103,255,0.12);box-shadow:0 6px 18px rgba(11,103,255,0.06)}
+button{background:var(--primary);color:#fff;border:0;padding:0.9rem 1rem;border-radius:10px;font-weight:700;cursor:pointer;letter-spacing:0.2px}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,103,255,0.12)}
+
+/* Small screens */
+@media (max-width:720px){
+  .nav-links{flex-direction:column;gap:0.25rem;align-items:flex-start}
+  .nav-bar{padding:0.75rem}
+  .container{margin:1rem}
+  .hero{padding:0.75rem}
+}
+

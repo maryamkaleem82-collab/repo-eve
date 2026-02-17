@@ -5,33 +5,63 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>University Attendance</title>
   <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>University Attendance</h1>
-    <p class="subtitle">Mark attendance and export records</p>
-  </header>
+  <div class="app">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="logo">U</div>
+        <div>
+          <h1>University Attendance</h1>
+          <div class="subtitle">Reliable · Fast · Private</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="today"></div>
+      </div>
+    </nav>
 
-  <main>
-    <div class="controls">
-      <input id="search" placeholder="Search by name, roll, or dept" />
-      <button id="saveBtn">Save Attendance</button>
-      <button id="exportBtn">Export CSV</button>
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>Filters</h3>
+        <div class="filter-item">Department: <select id="deptFilter"><option value="">All</option></select></div>
+      </aside>
+
+      <main class="content">
+        <div class="controls">
+          <input id="search" placeholder="Search by name, roll, or dept" />
+          <div class="btn-row">
+            <div class="filter-buttons">
+              <button id="showAllBtn" class="btn subtle small active">All</button>
+              <button id="showPresentBtn" class="btn subtle small">Present</button>
+              <button id="showAbsentBtn" class="btn subtle small">Absent</button>
+            </div>
+            <div class="btn-row-right">
+              <button id="saveBtn" class="btn primary">Save Attendance</button>
+              <button id="exportBtn" class="btn subtle">Export CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th>Present</th>
+                <th>Roll</th>
+                <th>Name</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </main>
     </div>
-
-    <table id="studentsTable">
-      <thead>
-        <tr>
-          <th>Present</th>
-          <th>Roll</th>
-          <th>Name</th>
-          <th>Department</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </main>
+  </div>
 
   <script src="script.js"></script>
+  <script>document.getElementById('today')?.replaceWith(document.getElementById('today')||document.createElement('div')); if(document.getElementById('today')){document.getElementById('today').textContent=new Date().toLocaleDateString();}</script>
 </body>
 </html>
