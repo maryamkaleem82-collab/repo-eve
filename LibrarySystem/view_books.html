@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Books - Library Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Library Management System</h1>
+        <p>Browse and Manage Library Books</p>
+    </header>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="view_books.html">View Books</a>
+        <a href="add_book.html">Add Book</a>
+        <a href="issue_book.html">Issue Book</a>
+        <a href="issue_book.html#return">Return Book</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div id="alertBox" class="alert"></div>
+
+        <h2>Library Books</h2>
+        
+        <!-- Search Box -->
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search by title or author..." 
+            >
+            <button onclick="handleSearch(event)" class="btn-primary">
+                🔍 Search
+            </button>
+            <button onclick="loadBooks()" class="btn-secondary">
+                Clear
+            </button>
+        </div>
+
+        <!-- Books Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">Loading books...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="text-align: center; color: #6b7280; margin-top: 1.5rem; font-size: 0.9rem;">
+            📝 <strong>Note:</strong> For Admin users, Edit and Delete options are available. 
+            Students can view book details and check availability.
+        </p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Library Management System | Semester Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Handle search with Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSearch(e);
+            }
+        });
+
+        // Load books when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBooks();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Text Extractor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Image Text Extractor</h1>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <button onclick="extractText()">Extract Text</button>
+
+    <div class="image-preview">
+        <img id="previewImage">
+    </div>
+
+    <div class="output">
+        <h3>Extracted Text:</h3>
+        <p id="resultText"></p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Library Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Library Management System</h1>
+        <p>Welcome to your library dashboard</p>
+    </header>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="view_books.html">View Books</a>
+        <a id="addBookLink" href="add_book.html" style="display:none;">Add Book</a>
+        <a id="issueBoardLink" href="issue_book.html" style="display:none;">Issue Book</a>
+        <a href="issue_book.html#return">Return Book</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div id="alertBox" class="alert"></div>
+
+        <h2>Dashboard</h2>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Total Books</h3>
+                <div class="number" id="totalBooks">0</div>
+                <p>Books in library</p>
+            </div>
+            <div class="card">
+                <h3>Available Books</h3>
+                <div class="number" id="availableBooks">0</div>
+                <p>Ready to issue</p>
+            </div>
+            <div class="card">
+                <h3>Issued Books</h3>
+                <div class="number" id="issuedBooks">0</div>
+                <p>Currently with students</p>
+            </div>
+            <div class="card">
+                <h3>Returned Books</h3>
+                <div class="number" id="returnedBooks">0</div>
+                <p>Recently returned</p>
+            </div>
+        </div>
+
+        <!-- Recent Books -->
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Books</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Library Management System | Semester Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize dashboard with statistics
+        async function initializeDashboard() {
+            // Load books to calculate statistics
+            const booksResponse = await makeRequest('php/get_books.php', 'GET');
+            const issueResponse = await makeRequest('php/get_issued_books.php', 'GET');
+
+            if (booksResponse.success && booksResponse.books) {
+                let totalBooks = 0;
+                let availableBooks = 0;
+
+                booksResponse.books.forEach(book => {
+                    totalBooks += parseInt(book.quantity);
+                    availableBooks += parseInt(book.available_quantity);
+                });
+
+                document.getElementById('totalBooks').textContent = totalBooks;
+                document.getElementById('availableBooks').textContent = availableBooks;
+            }
+
+            if (issueResponse.success && issueResponse.issued_books) {
+                const issuedCount = issueResponse.issued_books.filter(b => b.status === 'issued').length;
+                const returnedCount = issueResponse.issued_books.filter(b => b.status === 'returned').length;
+
+                document.getElementById('issuedBooks').textContent = issuedCount;
+                document.getElementById('returnedBooks').textContent = returnedCount;
+            }
+
+            loadBooks();
+        }
+
+        // Check if user is admin on page load
+        async function checkAdminStatus() {
+            // This would typically check session via a PHP file
+            // For now, we'll show admin links if they exist
+            const addBookLink = document.getElementById('addBookLink');
+            const issueLink = document.getElementById('issueBoardLink');
+
+            // You can modify this based on session data from backend
+            // addBookLink.style.display = 'block';
+            // issueLink.style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            checkAdminStatus();
+        });
+    </script>
+</body>
+</html>

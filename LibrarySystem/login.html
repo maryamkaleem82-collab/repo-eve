@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>📚 Library Hub</h2>
+            <p style="text-align: center; color: #9ca3af; font-size: 0.9rem; margin-bottom: 1.5rem;">
+                📖 اپنا علم تلاش کریں | Discover Your Knowledge
+            </p>
+            
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('login')">🔐 Sign In</button>
+                <button class="tab-btn" onclick="switchTab('signup')">📝 Sign Up</button>
+            </div>
+
+            <div id="alertBox" class="alert"></div>
+
+            <!-- LOGIN TAB -->
+            <div id="loginTab" class="tab-content active">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">📧 Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="your.email@example.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">🔑 Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="••••••••" 
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-login">🔓 Sign In</button>
+                </form>
+
+                <hr style="margin: 1.5rem 0; border: none; border-top: 2px solid var(--medium-gray);">
+
+                <div style="text-align: center; color: #6b7280; font-size: 0.85rem; line-height: 1.8;">
+                    <p style="margin: 0.5rem 0;"><strong>👨‍💼 Demo Admin:</strong></p>
+                    <p style="margin: 0.3rem 0; font-family: monospace; background: #f3f4f6; padding: 0.5rem; border-radius: 6px;">admin@library.com</p>
+                    <p style="margin: 0.3rem 0; font-family: monospace; background: #f3f4f6; padding: 0.5rem; border-radius: 6px;">admin123</p>
+                    <br>
+                    <p style="margin: 0.5rem 0;"><strong>👨‍🎓 Demo Student:</strong></p>
+                    <p style="margin: 0.3rem 0; font-family: monospace; background: #f3f4f6; padding: 0.5rem; border-radius: 6px;">student1@library.com</p>
+                    <p style="margin: 0.3rem 0; font-family: monospace; background: #f3f4f6; padding: 0.5rem; border-radius: 6px;">student123</p>
+                </div>
+            </div>
+
+            <!-- SIGNUP TAB -->
+            <div id="signupTab" class="tab-content">
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="regName">👤 Full Name</label>
+                        <input 
+                            type="text" 
+                            id="regName" 
+                            placeholder="اپنا مکمل نام درج کریں" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">📧 Email Address</label>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            placeholder="your.email@example.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">🔑 Password</label>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            placeholder="کم از کم 6 حروف" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword">✓ Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="regConfirmPassword" 
+                            placeholder="پاس ورڈ دوبارہ درج کریں" 
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-login">📝 Create Account</button>
+                </form>
+
+                <hr style="margin: 1.5rem 0; border: none; border-top: 2px solid var(--medium-gray);">
+
+                <div style="text-align: center; color: #6b7280; font-size: 0.85rem; line-height: 1.8;">
+                    <p style="margin: 0.3rem 0;">✅ نیا اکاؤنٹ بنائیں</p>
+                    <p style="margin: 0.3rem 0;">✅ یا موجودہ اکاؤنٹ سے لاگ ان کریں</p>
+                    <p style="margin: 0.3rem 0;">✅ تمام لائبریری فیچرز استعمال کریں</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Library Management System | Semester Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

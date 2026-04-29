@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue & Return Books - Library Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Library Management System</h1>
+        <p>Manage Book Issues and Returns</p>
+    </header>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="view_books.html">View Books</a>
+        <a href="add_book.html">Add Book</a>
+        <a href="issue_book.html">Issue Book</a>
+        <a href="issue_book.html#return">Return Book</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div id="alertBox" class="alert"></div>
+
+        <!-- Issue Book Section -->
+        <section id="issueSection">
+            <h2>Issue Book to Student</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                <!-- Issue Form -->
+                <div class="table-container" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">New Issue</h3>
+                    <form id="issueBookForm" onsubmit="handleIssueBook(event)">
+                        <div class="form-group">
+                            <label for="studentSelect">Select Student <span style="color: #dc2626;">*</span></label>
+                            <select id="studentSelect" required>
+                                <option value="">Loading students...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookSelect">Select Book <span style="color: #dc2626;">*</span></label>
+                            <select id="bookSelect" required>
+                                <option value="">Loading books...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date <span style="color: #dc2626;">*</span></label>
+                            <input 
+                                type="date" 
+                                id="issueDate" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="returnDate">Expected Return Date</label>
+                            <input 
+                                type="date" 
+                                id="returnDate"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn-success w-full">
+                            Issue Book
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="table-container" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">📋 Instructions</h3>
+                    <div style="color: #6b7280; line-height: 1.8;">
+                        <p><strong>✓ Step 1:</strong> Select a student from the dropdown</p>
+                        <p><strong>✓ Step 2:</strong> Choose the book to issue</p>
+                        <p><strong>✓ Step 3:</strong> Select issue date</p>
+                        <p><strong>✓ Step 4:</strong> (Optional) Set expected return date</p>
+                        <p><strong>✓ Step 5:</strong> Click "Issue Book"</p>
+                        <br>
+                        <p style="background-color: #fef3c7; padding: 1rem; border-radius: 5px; border-left: 4px solid var(--warning-color);">
+                            <strong>Note:</strong> Only books with available quantity can be issued. 
+                            The system will automatically update the quantity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Issued Books List -->
+        <section id="returnSection">
+            <h2 id="return">Issued Books Management</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Issue ID</th>
+                            <th>Student Name</th>
+                            <th>Book Title</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="issuedBooksTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Library Management System | Semester Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Populate books dropdown from available books
+        async function populateBooksDropdown() {
+            const response = await makeRequest('php/get_books.php', 'GET');
+            const select = document.getElementById('bookSelect');
+
+            if (response.success && response.books) {
+                select.innerHTML = '<option value="">Select a book</option>';
+                response.books.forEach(book => {
+                    if (book.available_quantity > 0) {
+                        select.innerHTML += `<option value="${book.id}">${book.title} (${book.author}) - Available: ${book.available_quantity}</option>`;
+                    }
+                });
+            }
+        }
+
+        // Set today as default issue date
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('issueDate').value = today;
+
+            loadStudents();
+            populateBooksDropdown();
+            loadIssuedBooks();
+
+            // Refresh books dropdown when returning to page
+            setInterval(populateBooksDropdown, 30000); // Refresh every 30 seconds
+        });
+    </script>
+</body>
+</html>

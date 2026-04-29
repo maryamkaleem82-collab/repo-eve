@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book - Library Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Library Management System</h1>
+        <p>Admin Panel - Add New Book</p>
+    </header>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="view_books.html">View Books</a>
+        <a href="add_book.html">Add Book</a>
+        <a href="issue_book.html">Issue Book</a>
+        <a href="issue_book.html#return">Return Book</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div id="alertBox" class="alert"></div>
+
+        <div style="max-width: 600px;">
+            <h2>Add New Book</h2>
+            <p style="color: #6b7280; margin-bottom: 1.5rem;">
+                Fill in the form below to add a new book to the library.
+            </p>
+
+            <div class="table-container" style="padding: 2rem;">
+                <form id="addBookForm" onsubmit="handleAddBook(event)">
+                    <div class="form-group">
+                        <label for="title">Book Title <span style="color: #dc2626;">*</span></label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            placeholder="e.g., The Great Gatsby" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author Name <span style="color: #dc2626;">*</span></label>
+                        <input 
+                            type="text" 
+                            id="author" 
+                            placeholder="e.g., F. Scott Fitzgerald" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity <span style="color: #dc2626;">*</span></label>
+                        <input 
+                            type="number" 
+                            id="quantity" 
+                            placeholder="e.g., 5" 
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-success w-full" style="margin-bottom: 1rem;">
+                        Add Book
+                    </button>
+                    <a href="view_books.html" class="btn-secondary w-full" style="text-align: center;">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+
+            <!-- Recent Books Added -->
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Books in Library</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Quantity</th>
+                            <th>Available</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <tr>
+                            <td colspan="4" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Library Management System | Semester Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBooks();
+        });
+    </script>
+</body>
+</html>
